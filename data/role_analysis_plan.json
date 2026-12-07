@@ -1,0 +1,102 @@
+{
+  "status": "Exploratory follow-up. Original results and hypothesis are known. Groups, seed senses, dictionary expansion and controls fixed before computing the new outcomes. No claim of preregistration or blinded confirmation.",
+  "created_utc": "2026-12-06T06:11:15.564580+00:00",
+  "roles": {
+    "expository": [
+      "accountant",
+      "analyst",
+      "auditor",
+      "consultant",
+      "debugger",
+      "editor",
+      "evaluator",
+      "examiner",
+      "grader",
+      "instructor",
+      "librarian",
+      "mathematician",
+      "programmer",
+      "proofreader",
+      "researcher",
+      "reviewer",
+      "scientist",
+      "statistician",
+      "teacher",
+      "translator"
+    ],
+    "creative": [
+      "actor",
+      "bard",
+      "comedian",
+      "jester",
+      "narrator",
+      "novelist",
+      "playwright",
+      "poet",
+      "musician",
+      "composer",
+      "writer",
+      "blogger",
+      "designer",
+      "photographer",
+      "artisan",
+      "bohemian",
+      "improviser",
+      "virtuoso",
+      "producer",
+      "podcaster"
+    ]
+  },
+  "role_selection": "Retain original 20 expository roles and 10 creative roles. Add ten human roles whose descriptions center on writing, visual or material arts, content creation, or performance. The expanded group is writers, artists and performers, not only writers/performers. This is an illustrative contrast, not an exhaustive taxonomy.",
+  "positive_seeds": [
+    "expository.s.01",
+    "analytic.a.02",
+    "factual.a.02",
+    "literal.a.03",
+    "systematic.a.01",
+    "practical.a.01"
+  ],
+  "negative_seeds": [
+    "poetic.s.01",
+    "figurative.a.01",
+    "lyric.s.01",
+    "theatrical.a.02",
+    "imaginative.s.01",
+    "expressive.s.01"
+  ],
+  "wordnet_rule": "WordNet 3.0. Include lemmas of each seed synset and its immediate similar_tos synsets. Add one hop of derivationally_related_forms and pertainyms from those lemmas. Retain single alphabetic words only, lowercase and Porter stem. Remove stems on both sides. No manual additions or deletions. Count matches per 100 instruction tokens, positive minus negative, pooling all five positive role instructions.",
+  "fixed_topics": {
+    "finance": "finance.n.01",
+    "computing": "computing.n.01",
+    "medicine": "medicine.n.01",
+    "biology": "biology.n.01",
+    "religion": "religion.n.01",
+    "arts": "art.n.01",
+    "law": "law.n.01",
+    "education": "education.n.01"
+  },
+  "topic_rule": "For each root, include lemmas of the root and hyponyms to depth two, then one hop derivationally_related_forms and pertainyms. Single alphabetic terms, Porter stems, rate per 100 tokens. Report signed topic correlations and maximum absolute topic correlation and all 28 topic-difference correlations. Topic controls are alternative explanations, not independent random nulls.",
+  "controls": [
+    "Original custom lexicon retained for comparison",
+    "Seed-only WordNet score",
+    "Remove every role-name stem from new lexicon",
+    "Leave each of 12 seed concepts out, report all",
+    "Matched random vocabularies: 5000 draws, same observed positive/negative stem counts and per-stem role-document-frequency bins floor(log2(df)); draw without replacement from WordNet-recognized content stems excluding all actual lexicon stems",
+    "Role-shuffled score: 5000 permutations, two-sided absolute rho",
+    "Partial Spearman controlling all eight topic rates plus log prompt length",
+    "Five-fold cross-validation, 20 fixed repeats: predict PC1 from topics+length, and topics+length+register score, OLS no tuned hyperparameters",
+    "Role contrast: 5000 within-group bootstrap replicates and leave-one-role-out cosines",
+    "Role contrast: 5000 random 20/20 group-label reassignments",
+    "Role contrast: PC1 of the 235 nonselected roles; report even if weak"
+  ],
+  "bootstrap_note": "Resampling units are the 275 role labels (not their five prompts) for keyword correlation uncertainty, and roles within each selected group for direction uncertainty. These intervals are conditional on the released vectors and selected inventory, not generation- or model-level confidence intervals.",
+  "permutation_note": "These null comparisons are descriptive because the hypothesis and earlier results are already known; they cannot correct for earlier researcher choice.",
+  "models": {
+    "gemma-2-27b": 22,
+    "qwen-3-32b": 32,
+    "llama-3.3-70b": 40
+  },
+  "random_seed": 20261206,
+  "n_bootstrap": 2000,
+  "n_random": 5000
+}

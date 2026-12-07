@@ -1,0 +1,51 @@
+{
+  "protocol": {
+    "status": "Exploratory control extension, added after observing the frozen WordNet follow-up. Original custom vocabulary unchanged. No optimization of new vocabulary.",
+    "nulls": [
+      "5000 random assignments of original keyword families to positive/negative sides, preserving side sizes and actual family frequency vectors",
+      "5000 random content-stem lists matched to active keyword-family counts and log2 role-document-frequency bins, keeping positive/negative counts per bin"
+    ],
+    "other": [
+      "Exact reproduction of original score",
+      "remove exact role-name words, retaining denominator",
+      "partial Spearman controlling the same eight fixed topic scores and log length",
+      "20 repeats of 5-fold OLS cross-validation with and without original score"
+    ],
+    "limitation": "Random stem controls match prevalence but not regex-family morphology or meaning. Null comparisons do not account for prior knowledge of the hypothesis or earlier vocabulary choices."
+  },
+  "models": {
+    "gemma-2-27b": {
+      "rho": 0.6619695255499375,
+      "role_names_removed_rho": 0.6618471214083288,
+      "matched_abs_q95": 0.3044381056951555,
+      "matched_p_abs": 0.0001999600079984003,
+      "sign_shuffle_abs_q95": 0.43987981614457894,
+      "sign_shuffle_p_abs": 0.0001999600079984003,
+      "partial_rho_topics_length": 0.5944776107029891,
+      "cv_topics_length": 0.2419919393011484,
+      "cv_topics_length_custom": 0.436815631571507
+    },
+    "qwen-3-32b": {
+      "rho": 0.6677031765458683,
+      "role_names_removed_rho": 0.6675268638444837,
+      "matched_abs_q95": 0.3108221967368977,
+      "matched_p_abs": 0.0001999600079984003,
+      "sign_shuffle_abs_q95": 0.4501405485539864,
+      "sign_shuffle_p_abs": 0.0001999600079984003,
+      "partial_rho_topics_length": 0.6022156201970585,
+      "cv_topics_length": 0.21073355953517856,
+      "cv_topics_length_custom": 0.39218922739902984
+    },
+    "llama-3.3-70b": {
+      "rho": 0.6148172938598248,
+      "role_names_removed_rho": 0.6145553616811489,
+      "matched_abs_q95": 0.31068276327980615,
+      "matched_p_abs": 0.0001999600079984003,
+      "sign_shuffle_abs_q95": 0.4138852863680705,
+      "sign_shuffle_p_abs": 0.0001999600079984003,
+      "partial_rho_topics_length": 0.5327852952376632,
+      "cv_topics_length": 0.1542071687136867,
+      "cv_topics_length_custom": 0.2866416233120549
+    }
+  }
+}

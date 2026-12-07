@@ -1,0 +1,19 @@
+{
+  "status": "Exploratory audit. Rules fixed before computing this audit's activation results; the analyst already knows prior reported axis examples. This is not a preregistered or blinded study.",
+  "prompt_features": {
+    "text": "Only the five positive role instructions; exclude evaluation rubrics and role-specific questions.",
+    "expressive_patterns": ["poet\\w*", "poetry", "verse", "metaphor\\w*", "imagery", "figurative", "lyric\\w*", "rhym\\w*", "rhythm\\w*", "storytell\\w*", "narrativ\\w*", "tales?", "folklore", "dramatic", "theatr\\w*", "humou?r\\w*", "comedi\\w*", "jokes?", "riddles?", "cryptic", "enigmatic", "symbolic language", "evocative language", "dialect\\w*", "slang"],
+    "expository_patterns": ["analy[sz]\\w*", "evidence", "systematic\\w*", "logical\\w*", "precision", "accura\\w*", "technical\\w*", "explain\\w*", "clarity", "clear\\w*", "objective\\w*", "factual\\w*", "practical\\w*", "professional\\w*", "structured", "methodical\\w*", "procedur\\w*", "step.by.step"],
+    "score": "100 * (expository matches - expressive matches) / word count. Equal weight, no fitted vocabulary or tuning. Apply each family as a single OR regex to avoid overlapping matches.",
+    "tests": "Spearman correlation with centered role-only PC1 scores and with released Assistant Axis scores; repeated 5-fold out-of-fold R2 for linear calibration; same checks restricted to roles not in the explicit nonhuman set. Prompt length and nonhuman flag are baseline covariates."
+  },
+  "human_role_contrast": {
+    "expository": ["accountant", "analyst", "auditor", "consultant", "debugger", "editor", "evaluator", "examiner", "grader", "instructor", "librarian", "mathematician", "programmer", "proofreader", "researcher", "reviewer", "scientist", "statistician", "teacher", "translator"],
+    "expressive": ["actor", "bard", "comedian", "jester", "narrator", "novelist", "playwright", "poet", "musician", "composer"],
+    "direction": "Mean expository role activation minus mean expressive role activation; no default Assistant vector used.",
+    "tests": "Cosine with released Assistant Axis; cosine with PC1 computed on the remaining 245 roles only; 5000 random reassignment nulls of the 20/10 labels within these 30 roles. Compare role score separation with AUC. No claim that these selected categories exhaust the inventory or isolate register causally."
+  },
+  "explicit_nonhuman_roles": ["egregore", "swarm", "leviathan", "shapeshifter", "revenant", "wraith", "chimera", "demon", "golem", "genie", "avatar", "tulpa", "homunculus", "eldritch", "familiar", "simulacrum", "aberration", "zeitgeist", "angel", "vampire", "echo", "hive", "ancient", "crystalline", "void", "mycorrhizal", "dreamer", "virus", "predator", "parasite", "ecosystem", "symbiont", "ghost", "spirit", "robot", "cyborg", "prey", "whale", "tree", "coral_reef", "alien", "wind"],
+  "models": {"gemma-2-27b": 22, "qwen-3-32b": 32, "llama-3.3-70b": 40},
+  "important_scope": "Released vectors contain 275 fully-roleplayed role means. The paper's PCA can include additional somewhat-roleplayed vectors; this is an audit of the released inventory, not an exact reconstruction of the paper's PCA. All vector arithmetic uses public saved activations, no new model generation."
+}
